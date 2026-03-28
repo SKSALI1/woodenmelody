@@ -1,0 +1,51 @@
+@use "../abstracts/variables";
+@use "../abstracts/mixins";
+
+.popup{
+    &__section{
+        opacity: 0;
+        visibility: hidden;
+        height: 100vh;
+        width: 100%;
+        position: fixed;
+        background-color: rgba($color: black, $alpha: .8);
+        z-index: 400;
+    }
+
+
+    &__content{
+        background-color: variables.$color-elbrown;
+        height:50rem;
+        width: 75%;
+        @include mixins.contentcenter;
+        display: flex;
+
+        &--left{
+            width: 50%;
+            height: 100%;
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+        &--right{
+            width: 50%;
+            padding: 5rem;
+            background-size: cover;
+            h1{
+                font-size: 4rem;
+                font-weight: 500;
+                padding-bottom: 0.5rem;
+            }
+            p{
+                font-size: 1.5rem;
+                hyphens: auto;
+                -moz-hyphens: auto;
+                -ms-hyphens: auto;
+                -webkit-hyphens: auto;
+            }
+        }
+    }
+
+}

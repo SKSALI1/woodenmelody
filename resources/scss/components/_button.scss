@@ -1,0 +1,73 @@
+@use "../abstracts/variables";
+@use "../abstracts/mixins";
+.btn:link,
+.btn:visited{
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: variables.$color-black;
+    padding: 1rem 3rem;
+    animation-name: moveFromBottom;
+    animation-duration: 3s;
+    animation-timing-function: ease-out;
+    display: inline-block;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    @include mixins.tertiaryFont(1rem,400);
+    @include mixins.respond(phone){
+        font-size: 2.5rem;
+    }
+}
+.btn--white{
+    background-color: variables.$color-white;
+}
+.btn:hover{
+    transform: translateY(-0.3rem);
+    box-shadow: 0 1rem 2rem rgba(252, 252, 252, 0.2);
+}
+.btn:active{
+    transform: translateY(-0.1rem);
+    box-shadow: 0 0.5rem 1rem rgba(252, 252, 252, 0.2);
+}
+.btn-about{
+    text-decoration: none;
+    color: variables.$color-black;
+    padding: 1rem 2rem;
+    font-size: variables.$default-font-size;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    overflow: hidden;
+    
+    &::before{
+        content:"";
+        position: absolute;
+        background-color: variables.$color-secondary;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        transform: translateY(95%);
+        transition: all .5s ease;
+        z-index: -1;
+    }
+    &:hover::before{
+        transform: translateY(0);
+    }
+    &:hover{
+        color: variables.$color-tertiary;
+    }    
+}
+.btn--contact{
+    background-color: variables.$color-secondary;
+    color: variables.$color-dbrown;
+    padding: 1rem 4rem;
+    font-size: variables.$default-font-size;
+    transition-duration: 0.3s;
+    
+    &:hover{
+        color: variables.$color-elbrown;
+        background-color: variables.$color-primary;
+    }
+}

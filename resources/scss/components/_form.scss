@@ -1,0 +1,97 @@
+@use "../abstracts/variables";
+.form{
+    position: relative;
+
+    &__group:not(:last-child){
+        margin-bottom: 2rem;
+        position: relative;
+    }
+    &__label{
+        position: absolute;
+        display: block;
+        transition: all 0.3s ease;
+        top: 0;
+        left: 0;
+        margin-left: 1rem;
+        padding: 0rem 0.5rem;
+        color: white;
+        background-color: variables.$color-primary;
+        text-transform: uppercase;
+        transform:translateX(1rem) translateY(-1rem);
+    }
+    &__input:placeholder-shown + &__label{
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        transform:translateX(1rem) translateY(-2rem);
+
+    }
+    &__input{
+        border:none;
+        font-size: 1.5rem;
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 3px;
+        background-color: rgba(variables.$color-elbrown, 0.5);
+        border-bottom: 3px solid transparent;
+        width: 80%;
+        display: block;
+    }
+    &__input::placeholder{
+        color: variables.$color-white;
+    }
+    &__input:focus{
+        outline: none;
+        box-shadow: 0 1rem 2rem rgba(variables.$color-white,0.2);
+        border-bottom: 3px solid variables.$color-elbrown;
+        font-weight: 600;
+        font-family: inherit;
+    }
+    &__input--textarea{
+        resize: none;
+    }
+
+    &__radio-group{
+        display: inline-block;
+        width: 30%;
+    }
+    &__radio-input{
+        display: none;
+    }
+    &__radio-label{
+        font-size: variables.$default-font-size;
+        cursor: pointer;
+        position: relative;
+        padding-left: 2.5rem;
+    }
+    &__radio-button{
+        height: 2rem;
+        width: 2rem;
+        border-radius: 50%;
+        border: variables.$color-elbrown solid 3px;
+        display: inline-block;
+        position: absolute;
+        left: 0;
+        top: 0.2rem;
+
+        &::after{
+            content: "";
+            border-radius: 50%;
+            height: 1rem;
+            width: 1rem;
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: variables.$color-elbrown;     
+            opacity: 0;       
+            transition: 0.2s opacity;
+        }
+    }
+
+    &__radio-input:checked ~ &__radio-label &__radio-button::after{
+        opacity: 1;
+    }
+    
+}

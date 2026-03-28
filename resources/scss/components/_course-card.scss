@@ -1,0 +1,114 @@
+@use "../abstracts/variables";
+@use "../base/typography";
+@use "../abstracts/mixins";
+
+.course-card {
+    perspective: 150rem;
+    -moz-perspective: 150rem;
+    position: relative;
+    height: 50rem;
+    
+
+    &__side {
+        height: 50rem;
+        transition: all 1s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        backface-visibility: hidden;
+    }
+    &__side--front{
+        background-color: variables.$color-elbrown;
+        box-shadow: 0 1rem 1rem variables.$color-shadow;
+    }
+    &__side--back{
+        background-color:variables.$color-brown;
+        transform: rotateY(180deg);
+        box-shadow: 0 1rem 1rem variables.$color-shadow;
+    }
+
+    &:hover &__side--front {
+        transition-delay: 0.6s;
+        transform: rotateY(-180deg);
+    }
+    
+    &:hover &__side--back {
+        transition-delay: 0.6s;
+        transform: rotateY(0deg);
+    }
+    &__image{
+        background-size: cover;
+        height: 30rem;
+        background-blend-mode: screen;
+        -webkit-clip-path: polygon(0% 0%,100% 0,100% 50%, 50% 70%, 0 50% );
+        clip-path: polygon(0% 0%,100% 0,100% 50%, 50% 70%, 0 50% );
+        &--1{
+            background-image: linear-gradient(to bottom left, variables.$color-tertiary, variables.$color-primary);
+        }
+        &--2{
+            background-image: linear-gradient(to bottom left, variables.$color-tertiary, variables.$color-primary);
+        }
+        &--3{
+            background-image: linear-gradient(to bottom left, variables.$color-tertiary, variables.$color-primary);
+        }
+    }
+
+    &__heading{
+        font-size: 2rem;
+        font-family: 'Fredericka the Great', cursive;
+        letter-spacing: 0.5rem;
+        text-transform: uppercase;
+        text-align: center;
+        position: absolute;
+        top: 12rem;
+        right: 0rem;
+    }
+    &__heading-span{
+        padding: 1rem;
+        &--1{
+            background-color: variables.$color-elbrown;
+        }
+    }
+    &__description{
+        padding: 3rem;
+        margin-top: -10rem;
+       ul{
+        @include mixins.tertiaryFont(1rem,400);
+        list-style: none;
+        width: 80%;
+        margin: 0 auto;
+        li{
+            text-align: center;
+            font-size: 2rem;
+            padding: 1rem;
+
+
+            &:not(:last-child){
+                border-bottom: 1px solid variables.$color-brown;
+            }
+        }
+       }
+    }
+    &__cta{
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        text-align: center;
+        font-family: 'Quicksand', sans-serif;
+        
+        &-text{
+            color: variables.$color-elbrown;
+            font-size: 2rem;
+
+        }
+        &-price{
+            font-size: 4rem;
+            text-transform: uppercase;
+            color: variables.$color-elbrown;
+            margin-bottom: 5rem;
+        }
+    }
+
+}

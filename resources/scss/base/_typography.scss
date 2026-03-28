@@ -1,0 +1,92 @@
+
+@use "../abstracts/variables";
+@use "../abstracts/mixins";
+
+
+.heading__primary{
+    color:variables.$color-tertiary;
+    text-transform: uppercase;
+    backface-visibility: hidden;
+    margin-bottom: 3rem;
+        &--main{
+        display: block;
+        animation-name: moveFromTop;
+        animation-duration: 3s;
+        animation-timing-function: ease-out;
+        @include mixins.primaryFont(2rem,300);
+
+        @include mixins.respond(phone){
+            font-size: 5rem;
+        }
+        @include mixins.respond(tab-port){
+            font-size: 6rem;
+        }
+        @include mixins.respond(tab-land){
+            font-size: 7rem;
+        }
+        @include mixins.respond(big-desk){
+            font-size: 8rem;
+        }
+        
+    }
+        &--sub{
+        display: block;
+        font-weight: 700;
+        letter-spacing: 4px;
+        animation-name: moveFromBottom;
+        animation-duration: 3s;
+        animation-timing-function: ease-out;
+        @include mixins.secondaryFont(1rem,300); 
+        @include mixins.respond(phone){
+            font-size: 1.5rem;
+            background-color: rgba(variables.$color-brown, $alpha: 0.5);
+            letter-spacing: 1px;
+
+        }
+        @include mixins.respond(big-desk){
+            font-size: 4rem;
+        }
+        
+    }
+}
+.heading-tertiary{
+    font-weight: 700;
+    text-transform: uppercase;
+    @include mixins.secondaryFont(1.6rem,500);
+}
+
+.heading-secondary {
+    @include mixins.secondaryFont(3rem, 400);
+    
+    background-image: linear-gradient(
+        to right,
+        variables.$color-primary,
+        variables.$color-secondary,
+        variables.$color-primary
+    );
+
+    background-size: 200% auto;
+    background-position: left center;
+
+    display: inline-block;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    margin-top: 2rem;
+    letter-spacing: 1px;
+
+    transition: background-position 1.5s ease-in-out,
+                letter-spacing 1s ease-in-out;
+
+    &:hover {
+        background-position: right center;
+        letter-spacing: 3px;
+    }
+}
+.paragraph{
+    @include mixins.secondaryFont(1.6rem,300);
+    &:not(:last-child){
+        margin-bottom: 1.5rem;
+    }
+}
